@@ -6,7 +6,7 @@
 [![pathiel MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/Julian-dev28/pathiel/badges/score.svg)](https://glama.ai/mcp/servers/Julian-dev28/pathiel)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/julian-dev28/pathiel)
 [![pathiel MCP on mcprush](https://mcprush.com/badge/pathiel-mcp/score.svg)](https://mcprush.com/to/pathiel-mcp?ref=badge)
-[![Version 0.9.0](https://img.shields.io/badge/version-0.9.0-informational.svg)](CHANGELOG.md)
+[![Version 0.9.1](https://img.shields.io/badge/version-0.9.1-informational.svg)](CHANGELOG.md)
 [![MCP server](https://img.shields.io/badge/MCP-30_tools-6f42c1.svg)](docs/overhaul/MCP.md)
 [![CI](https://github.com/Julian-dev28/pathiel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Julian-dev28/pathiel/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -76,7 +76,7 @@ registry as `io.github.Julian-dev28/pathiel`.
 
 ```bash
 docker run -i --rm --user "$(id -u):$(id -g)" -v "$HOME/.pathiel:/data" \
-  ghcr.io/julian-dev28/pathiel-mcp:0.9.0
+  ghcr.io/julian-dev28/pathiel-mcp:0.9.1
 ```
 
 To build it yourself: `docker build -f Dockerfile.mcp -t pathiel-mcp .`
@@ -129,7 +129,7 @@ claude mcp add --transport stdio --scope user pathiel-research -- \
 # Research and trading, from the published container
 claude mcp add --transport stdio --scope user pathiel -- \
   docker run -i --rm --user "$(id -u):$(id -g)" -v "$HOME/.pathiel:/data" \
-  ghcr.io/julian-dev28/pathiel-mcp:0.9.0
+  ghcr.io/julian-dev28/pathiel-mcp:0.9.1
 ```
 
 `--scope user` makes the server available in every project; `--scope project` writes it to the repo's `.mcp.json` for your team. Everything after `--` is the server's own command. The plugin install (`/plugin install pathiel@pathiel`, `/plugin install pathiel-research@pathiel`) sets both up for you.
@@ -151,7 +151,7 @@ options = ClaudeAgentOptions(
         "pathiel": {
             "command": "docker",
             "args": ["run", "-i", "--rm", "--user", f"{os.getuid()}:{os.getgid()}",
-                     "-v", f"{PATHIEL_DIR}:/data", "ghcr.io/julian-dev28/pathiel-mcp:0.9.0"],
+                     "-v", f"{PATHIEL_DIR}:/data", "ghcr.io/julian-dev28/pathiel-mcp:0.9.1"],
         },
     },
     # Reads are allowed; every live-money tool stays denied unless you list it.
@@ -184,7 +184,7 @@ for await (const message of query({
       "pathiel-research": { command: "/path/to/pathiel/scripts/pathiel-research-mcp.sh" },
       pathiel: {
         command: "docker",
-        args: ["run", "-i", "--rm", "-v", `${homedir()}/.pathiel:/data`, "ghcr.io/julian-dev28/pathiel-mcp:0.9.0"],
+        args: ["run", "-i", "--rm", "-v", `${homedir()}/.pathiel:/data`, "ghcr.io/julian-dev28/pathiel-mcp:0.9.1"],
       },
     },
     allowedTools: ["mcp__pathiel-research__*", "mcp__pathiel__get_desk_brief", "mcp__pathiel__size_trade"],
@@ -206,7 +206,7 @@ Use the same command in the client's MCP config file:
     "pathiel-research": { "command": "/path/to/pathiel/scripts/pathiel-research-mcp.sh" },
     "pathiel": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "-v", "/Users/you/.pathiel:/data", "ghcr.io/julian-dev28/pathiel-mcp:0.9.0"]
+      "args": ["run", "-i", "--rm", "-v", "/Users/you/.pathiel:/data", "ghcr.io/julian-dev28/pathiel-mcp:0.9.1"]
     }
   }
 }

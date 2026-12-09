@@ -116,7 +116,9 @@ def test_one_equity_sample_is_not_a_flat_account(monkeypatch):
     account held $12.94 against $117.38 of net deposits, down 89%. Every
     drawdown formula returns exactly 0.0 over a single sample, and the page
     rendered that as a green +0.00%."""
-    hb = {"ts": 1_788_218_321_057, "event": "loop_heartbeat", "equity": 12.93}
+    # One hour ago, not a fixed date: _risk_payload reads a 90-day window, and
+    # the original fixed 2026-09-01 stamp aged out of it on 2026-11-30.
+    hb = {"ts": int(time.time() * 1000) - 3_600_000, "event": "loop_heartbeat", "equity": 12.93}
     monkeypatch.setattr(db, "_read_log_lines", lambda: [hb])
     monkeypatch.setattr(db, "_closed_trades_payload", lambda limit=20: [])
     monkeypatch.setattr(db, "read_agent_config", lambda: {})
