@@ -1,7 +1,7 @@
 {
   "name": "pathiel-research",
   "displayName": "pathiel research",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The risk-gated research layer AI agents trade through: a free, read-only, keyless MCP server with 6 tools (research_brief, events, prediction_odds, fred_series, headlines, levels) for BRENTOIL, HYPE, BTC, ETH and SP500. Hyperliquid public candles, news/RSS, Polymarket/Kalshi odds, the scheduled-event calendar, and pathiel's own stored desk thesis. Never touches a key, an account or an order.",
   "author": {
     "name": "Julian Martinez",
