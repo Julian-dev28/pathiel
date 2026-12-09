@@ -6,6 +6,38 @@ All notable changes to pathiel. The format follows
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-09
+
+### Changed
+
+- Prediction-market odds jumps wake a desk only on markets with at least
+  $5,000 of volume (`ODDS_ALERT_MIN_VOLUME_USD`). On 2026-11-21 two
+  Polymarket markets with under $400 of lifetime volume moved 20+ points on
+  one small trade each and forced two HYPE thesis rewrites. The thesis still
+  reads every market; a market with no volume figure alerts as before.
+- Every new desk thesis saves the analytics and intel it was written from,
+  content-addressed under `strategies/<desk>/snapshots/` in the state
+  directory (a few KB to ~150 KB each). A snapshot write can never block or
+  fail the thesis save.
+
+### Added
+
+- Thesis replay eval (`services/strategies/evals/thesis_replay.py`): replays
+  saved theses through two models on the same inputs and grades both from
+  public candles, with no LLM in the grading. Theses written before this
+  release have no saved inputs and are reported unreplayable rather than
+  rebuilt.
+- pathiel research 0.2.1 picks up the same journal code; its tools are
+  unchanged.
+
+### Security
+
+- Thesis snapshots hold market analytics and intel only: no keys, no
+  account data. The replay eval trusts a snapshot only when re-hashing it
+  reproduces the sha256 the thesis recorded, so an edited or corrupt file
+  is treated as missing.
+- No change to order, signing or key handling in this release.
+
 ## [0.9.0] - 2026-11-21
 
 ### Added
@@ -467,7 +499,8 @@ builder fee, and listing metadata for the MCP directories. Release notes:
 - First Claude Code plugin release: the MCP server, the desk-tick skill and
   `/pathiel:setup`, installed from this repo. Mainnet only.
 
-[Unreleased]: https://github.com/Julian-dev28/pathiel/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/Julian-dev28/pathiel/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/Julian-dev28/pathiel/releases/tag/v0.9.1
 [0.9.0]: https://github.com/Julian-dev28/pathiel/releases/tag/v0.9.0
 [0.8.0]: https://github.com/Julian-dev28/pathiel/releases/tag/v0.8.0
 [0.7.2]: https://github.com/Julian-dev28/pathiel/releases/tag/v0.7.2
