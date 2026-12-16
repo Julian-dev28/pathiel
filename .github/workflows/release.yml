@@ -79,6 +79,15 @@ jobs:
           git fetch --no-tags --depth=1 origin "+refs/heads/plugin:refs/remotes/origin/plugin"
           python3 scripts/build_plugin_bundle.py check --ref HEAD --against origin/plugin
 
+      # The website is the gh-pages branch (scripts/publish_site.py). 0.9.0
+      # changed site/privacy.html and nobody published it: from 2026-11-21 to
+      # 2026-12-16 the live page 404'd and Freshness went red daily. Refuse to
+      # ship a version whose site was not published first, same git tree.
+      - name: The website holds this version's site
+        run: |
+          git fetch --no-tags --depth=1 origin "+refs/heads/gh-pages:refs/remotes/origin/gh-pages"
+          python3 scripts/publish_site.py check --ref HEAD --against origin/gh-pages
+
   image:
     # One native build per architecture (no QEMU): 0.4.0 shipped amd64 and
     # arm64, and an amd64-only :latest would break Apple Silicon users.

@@ -393,3 +393,13 @@ def test_the_bracket_chart_is_the_generators_output():
     zone_x = float(re.search(r'class="zone-tp" x="([\d.]+)"', body).group(1))
     assert candle_x and max(candle_x) < zone_x, "no candle inside the bracket zones"
     assert "Not market data, not a result." in visible_text()
+
+
+def test_the_release_workflow_refuses_a_version_whose_site_is_not_published():
+    """0.9.0 changed site/privacy.html and the release never republished
+    gh-pages: the live privacy page 404'd from 2026-11-21 until 2026-12-16
+    and Freshness ran red daily. release.yml now checks the site the same
+    way it checks the plugin bundle."""
+    wf = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+    assert "python3 scripts/publish_site.py check --ref HEAD --against origin/gh-pages" in wf
+    assert "refs/heads/gh-pages:refs/remotes/origin/gh-pages" in wf

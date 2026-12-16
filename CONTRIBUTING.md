@@ -107,8 +107,9 @@ it touches, and paste the gate's last line.
    `pathiel/__init__.py`. `tests/test_listing_metadata.py` fails until all
    three agree. Add the `CHANGELOG.md` entry and
    `docs/RELEASE_NOTES_v<version>.md`.
-2. Merge to `main`, then publish the plugin bundle from it:
-   `python3 scripts/build_plugin_bundle.py publish --ref main --push`. That
+2. Merge to `main`, then publish the plugin bundle and the website from it:
+   `python3 scripts/build_plugin_bundle.py publish --ref main --push` and
+   `python3 scripts/publish_site.py publish --ref main --push`. The first
    commits only the files the plugin runs (no CLAUDE.md, `.mcp.json`,
    `.claude/`, docs, tests or CI) to the `plugin` branch, which is what the
    Claude plugin directory tracks; it picks up the new `plugin.json` version
@@ -120,8 +121,9 @@ it touches, and paste the gate's last line.
    file has waited on `main` more than 7 days unreleased (2 days for
    `requirements.lock`): that red run means cut this release.
 4. Publishing the release starts `.github/workflows/release.yml`. It checks
-   the versions agree with the tag and that the `plugin` branch holds the
-   bundle of the tag (else it stops and prints the publish command), builds the MCP image natively on amd64
+   the versions agree with the tag, that the `plugin` branch holds the
+   bundle of the tag and that `gh-pages` holds its site (else it stops and
+   prints the publish command), builds the MCP image natively on amd64
    and arm64, smoke-tests each over stdio (`initialize` answers with
    `serverInfo.version == <version>`, the 30 public tools, `place_bracket` refused
    read-only with no key), pushes `<version>` and `latest` for both, then

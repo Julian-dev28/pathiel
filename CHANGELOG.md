@@ -6,6 +6,31 @@ All notable changes to pathiel. The format follows
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-16
+
+### Added
+
+- A release now refuses to ship when `gh-pages` does not hold the site of
+  the tagged commit, the same check it already made for the plugin bundle.
+
+### Changed
+
+- The MCP and operator images build on the current `python:3.11-slim`
+  digest (`sha256:70328419…`, Dependabot #37), with Debian's latest
+  security updates for the base image. Python stays 3.11; the locked
+  dependencies are unchanged.
+
+### Fixed
+
+- The website's privacy page is published again: 0.9.0 changed
+  `site/privacy.html` and the `gh-pages` branch was never republished, so
+  the page answered 404 from 2026-11-21 to 2026-12-16.
+
+### Security
+
+- Base image security updates (above). No change to order, signing or key
+  handling in this release.
+
 ## [0.9.1] - 2026-12-09
 
 ### Changed
@@ -499,7 +524,8 @@ builder fee, and listing metadata for the MCP directories. Release notes:
 - First Claude Code plugin release: the MCP server, the desk-tick skill and
   `/pathiel:setup`, installed from this repo. Mainnet only.
 
-[Unreleased]: https://github.com/Julian-dev28/pathiel/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/Julian-dev28/pathiel/compare/v0.9.2...HEAD
+[0.9.2]: https://github.com/Julian-dev28/pathiel/releases/tag/v0.9.2
 [0.9.1]: https://github.com/Julian-dev28/pathiel/releases/tag/v0.9.1
 [0.9.0]: https://github.com/Julian-dev28/pathiel/releases/tag/v0.9.0
 [0.8.0]: https://github.com/Julian-dev28/pathiel/releases/tag/v0.8.0
